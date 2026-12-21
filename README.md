@@ -1,31 +1,35 @@
-# ebusd-Konfiguration für Wolf COB-20 (Öl-Brennwert)
+# ebusd configuration for the Wolf COB-20 (condensing oil boiler)
 
-Nur lesend: Die Dateien enthalten keine Schreibbefehle. Stand 21.12.2026, **in Arbeit**, noch kein Winterbetrieb ausgewertet. Nutzung auf eigene Gefahr.
+**English** · [Deutsch](README.de.md)
 
-## Anlage
+Read-only: the files contain no write commands. As of 21 December 2026, **work in progress**, no winter operation evaluated yet. Use at your own risk.
 
-| Komponente | Angabe |
+The message names and comments inside the CSV files are partly in German.
+
+## System
+
+| Component | Details |
 |---|---|
-| Kessel | Wolf COB-20, Öl-Brennwert, zweistufig |
-| Bedienmodul | Wolf BM |
-| Mischermodul | Wolf MM (Mischer 1) |
-| Solarmodul | Wolf SM |
-| Kollektoren | 5 × Wolf TopSon F3-1 |
-| Adapter | eBUS Adapter Shield v5 (ESP32-C3), per WLAN |
-| Software | eBUSd-App 26.1.11 in Home Assistant, Werte per MQTT |
+| Boiler | Wolf COB-20, condensing oil boiler, two-stage |
+| Control unit | Wolf BM |
+| Mixer module | Wolf MM (mixer circuit 1) |
+| Solar module | Wolf SM |
+| Collectors | 5 × Wolf TopSon F3-1 |
+| Adapter | eBUS Adapter Shield v5 (ESP32-C3), over Wi-Fi |
+| Software | eBUSd app 26.1.11 in Home Assistant, values via MQTT |
 
-## Dateien (`config/`)
+## Files (`config/`)
 
-| Datei | Inhalt |
+| File | Content |
 |---|---|
-| `08..hc.csv` | Kessel: Temperaturen, Pumpe, HG-Parameter, Betriebsstunden und Starts |
-| `50..mc.csv` | Solar: Ertrag, Status, Pumpenstunden |
-| `51..mm.csv` | Mischer 1: Soll und Ist (nur mithören) |
-| `broadcast.csv` | Rundtelegramme inkl. Brennerstatus |
+| `08..hc.csv` | Boiler: temperatures, pump, HG parameters, operating hours and burner starts |
+| `50..mc.csv` | Solar: yield, status, pump hours |
+| `51..mm.csv` | Mixer 1: setpoint and actual value (listen only) |
+| `broadcast.csv` | Broadcast telegrams including burner status |
 
-## Einrichtung (eBUSd-App)
+## Setup (eBUSd app)
 
-Die vier CSV-Dateien in den Konfigurationsordner der App legen und unter „Zusätzliche ebusd-Optionen“ eintragen (ein Flag pro Eintrag):
+Put the four CSV files into the app's config folder and add these under the additional ebusd options (one flag per entry):
 
 ```
 --mqttjson
@@ -34,33 +38,33 @@ Die vier CSV-Dateien in den Konfigurationsordner der App legen und unter „Zus�
 --configpath=/config
 ```
 
-## Bekannte Lücken
+## Known gaps
 
-- Rücklauftemperatur fehlt. Auch das BM zeigt 0, vermutlich kein Fühler.
-- `BrennerStatus.power` heißt in der CSV „Stellgrad“, ist aber vermutlich das Gebläse.
-- HG11, HG12, HG75 und HG9x lieferten nur Platzhalter oder unplausible Werte.
-- HG02–HG04 und HG73 sind nicht enthalten.
-- Die Bedeutung der Brennerstatus-Zahlen (`state`) ist nicht geklärt.
+- Return temperature is missing. The BM also shows 0, presumably there is no sensor.
+- `BrennerStatus.power` is labelled "Stellgrad" (modulation level) in the CSV, but is presumably the fan.
+- HG11, HG12, HG75 and HG9x only returned placeholders or implausible values.
+- HG02–HG04 and HG73 are not included.
+- The meaning of the burner status numbers (`state`) is unclear.
 
-## Herkunft und Änderungen
+## Origin and changes
 
-Grundlage für `08..hc.csv`, `50..mc.csv` und `broadcast.csv`: die Wolf-Dateien (`de/wolf`) aus [eBUS/ebus.github.io](https://github.com/eBUS/ebus.github.io).
+`08..hc.csv`, `50..mc.csv` and `broadcast.csv` are based on the Wolf files (`de/wolf`) from [eBUS/ebus.github.io](https://github.com/eBUS/ebus.github.io).
 
-| Datei | Geändert |
+| File | Changes |
 |---|---|
-| `08..hc.csv` | Schreibzeilen entfernt; Kreis `hc` und Zieladresse `08` gesetzt; bei den Kennungen das erste Byte (Prüfbyte) ergänzt; Abfrageprioritäten gesetzt; Zeilen ohne passende Kennung entfernt; `Hg90Stufe2` ergänzt |
-| `50..mc.csv` | auf reines Mithören bzw. Lesen umgestellt, Kreis `sm`; `Operation` entfernt; `Hg90Solar` ergänzt |
-| `broadcast.csv` | `BrennerStatus` (0503) ergänzt |
-| `51..mm.csv` | neu |
+| `08..hc.csv` | write lines removed; circuit `hc` and target address `08` set; first byte (check byte) added to the IDs; poll priorities set; lines without a matching ID removed; `Hg90Stufe2` added |
+| `50..mc.csv` | switched to listening or reading only, circuit `sm`; `Operation` removed; `Hg90Solar` added |
+| `broadcast.csv` | `BrennerStatus` (0503) added |
+| `51..mm.csv` | new |
 
-Die Kennungen für `Hg90Stufe2` und `Hg90Solar` wurden anhand der Metadaten der Wolf-Software ermittelt. Diese Metadaten sind hier nicht enthalten.
+The IDs for `Hg90Stufe2` and `Hg90Solar` were determined using the metadata of the Wolf software. That metadata is not included here.
 
 ## Credits
 
-- [john30](https://github.com/john30): [ebusd](https://github.com/john30/ebusd), [ebusd-configuration](https://github.com/john30/ebusd-configuration) und der [eBUS Adapter](https://adapter.ebusd.eu/)
-- [eBUS/ebus.github.io](https://github.com/eBUS/ebus.github.io) und alle, die dort zu den Wolf-Dateien beigetragen haben: Grundlage dieser Konfiguration
-- [realResi/ebusd-wolf-cgg2](https://github.com/realResi/ebusd-wolf-cgg2): erster Anlauf; im jetzigen Stand ist keine Datei daraus enthalten
+- [john30](https://github.com/john30): [ebusd](https://github.com/john30/ebusd), [ebusd-configuration](https://github.com/john30/ebusd-configuration) and the [eBUS adapter](https://adapter.ebusd.eu/)
+- [eBUS/ebus.github.io](https://github.com/eBUS/ebus.github.io) and everyone who contributed to the Wolf files there: the basis of this configuration
+- [realResi/ebusd-wolf-cgg2](https://github.com/realResi/ebusd-wolf-cgg2): first attempt; the current version contains none of its files
 
-## Lizenz
+## License
 
-GPL-3.0, wie das Quellprojekt [ebusd-configuration](https://github.com/john30/ebusd-configuration).
+GPL-3.0, like the source project [ebusd-configuration](https://github.com/john30/ebusd-configuration).

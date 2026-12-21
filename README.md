@@ -25,8 +25,8 @@ Nur lesend: Die Dateien enthalten keine Schreibbefehle. Stand 21.12.2026, **in A
 
 ## Bekannte Lücken
 
-- Rücklauftemperatur fehlt. Auch das BM zeigt 0, vermutlich kein Fühler (Annahme).
-- `BrennerStatus.power` heißt in der CSV „Stellgrad“, ist aber vermutlich das Gebläse (Annahme).
+- Rücklauftemperatur fehlt. Auch das BM zeigt 0, vermutlich kein Fühler.
+- `BrennerStatus.power` heißt in der CSV „Stellgrad“, ist aber vermutlich das Gebläse.
 - HG11, HG12, HG75 und HG9x lieferten nur Platzhalter oder unplausible Werte.
 - HG02–HG04 und HG73 sind nicht enthalten.
 - Die Bedeutung der Brennerstatus-Zahlen (`state`) ist nicht geklärt.
@@ -48,7 +48,7 @@ Die Kennungen für `Hg90Stufe2` und `Hg90Solar` wurden anhand der Metadaten der 
 
 - [john30](https://github.com/john30): [ebusd](https://github.com/john30/ebusd), [ebusd-configuration](https://github.com/john30/ebusd-configuration) und der [eBUS Adapter](https://adapter.ebusd.eu/)
 - [eBUS/ebus.github.io](https://github.com/eBUS/ebus.github.io) und alle, die dort zu den Wolf-Dateien beigetragen haben: Grundlage dieser Konfiguration
-- [realResi/ebusd-wolf-cgg2](https://github.com/realResi/ebusd-wolf-cgg2): unser erster Anlauf; im jetzigen Stand ist keine Datei daraus enthalten
+- [realResi/ebusd-wolf-cgg2](https://github.com/realResi/ebusd-wolf-cgg2): erster Anlauf; im jetzigen Stand ist keine Datei daraus enthalten
 
 ## Lizenz
 

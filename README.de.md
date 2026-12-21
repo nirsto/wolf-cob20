@@ -54,7 +54,7 @@ Grundlage für `08..hc.csv`, `50..mc.csv` und `broadcast.csv`: die Wolf-Dateien 
 
 | Datei | Geändert |
 |---|---|
-| `08..hc.csv` | Schreibzeilen entfernt; Kreis `hc` und Zieladresse `08` gesetzt; bei den Kennungen das erste Byte (Prüfbyte) ergänzt; Abfrageprioritäten gesetzt; Zeilen ohne passende Kennung entfernt; `Hg90Stufe2` ergänzt |
+| `08..hc.csv` | Schreibzeilen entfernt; Kreis `hc` und Zieladresse `08` gesetzt; bei den Kennungen das erste Byte (Prüfbyte) ergänzt; Abfrageprioritäten gesetzt; Zeilen ohne passende Kennung entfernt; `Hg90Stufe2` ergänzt; `Hg74` entfernt (keine Antwort vom Kessel, Timeouts) |
 | `50..mc.csv` | auf reines Mithören bzw. Lesen umgestellt, Kreis `sm`; `Operation` entfernt; `Hg90Solar` ergänzt |
 | `broadcast.csv` | `BrennerStatus` (0503) und die BM-Registerzeilen ergänzt |
 | `51..mm.csv` | neu |

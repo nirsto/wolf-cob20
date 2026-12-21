@@ -13,7 +13,6 @@ r,hc,,Hg16,HG 16 - Pumpenleistung HK minimal (20-100),,08,5022,b95501,value,,UIN
 r,hc,,Hg17,HG 17 - Pumpenleistung HK maximal (20-100),,08,5022,5d5601,value,,UIN,,min,Minuten
 r,hc,,Hg21,HG 21 - Kesselminimaltemperatur,,08,5022,201f00,value,,UIN,10,°C,Temperatur
 r,hc,,Hg22,HG 22 - Kesselmaximaltemperatur,,08,5022,f42700,value,,UIN,10,°C,Temperatur
-r,hc,,Hg74,HG 74 - Geblaesedrehzahl,,08,5022,d5f601,value,,UIN,,U/sec,
 r,hc,,Hg75,HG 75 - Warmwasserdurchsatz,,08,5022,316c01,value,,UIN,,min,Minuten
 r,hc,,Hg9x,HG 9x - Netzbetriebsstunden,,08,5022,662802,value,,UIN,,h,Stunden
 r5,hc,,Hg90,HG 90 - Brennerbetriebsstunden,,08,5022,de2a02,value,,UIN,,h,Stunden

@@ -56,7 +56,7 @@ The BM sends the setting of its right-hand knob every 10 minutes (PBSB `5023`, r
 
 | File | Changes |
 |---|---|
-| `08..hc.csv` | write lines removed; circuit `hc` and target address `08` set; first byte (check byte) added to the IDs; poll priorities set; lines without a matching ID removed; `Hg90Stufe2` added |
+| `08..hc.csv` | write lines removed; circuit `hc` and target address `08` set; first byte (check byte) added to the IDs; poll priorities set; lines without a matching ID removed; `Hg90Stufe2` added; `Hg74` removed (no answer from this boiler, read timeouts) |
 | `50..mc.csv` | switched to listening or reading only, circuit `sm`; `Operation` removed; `Hg90Solar` added |
 | `broadcast.csv` | `BrennerStatus` (0503) and the BM register lines added |
 | `51..mm.csv` | new |

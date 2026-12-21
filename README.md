@@ -23,6 +23,17 @@ Nur lesend: Die Dateien enthalten keine Schreibbefehle. Stand 21.12.2026, **in A
 | `51..mm.csv` | Mischer 1: Soll und Ist (nur mithören) |
 | `broadcast.csv` | Rundtelegramme inkl. Brennerstatus |
 
+## Einrichtung (eBUSd-App)
+
+Die vier CSV-Dateien in den Konfigurationsordner der App legen und unter „Zusätzliche ebusd-Optionen“ eintragen (ein Flag pro Eintrag):
+
+```
+--mqttjson
+--receivetimeout=100000
+--latency=10000
+--configpath=/config
+```
+
 ## Bekannte Lücken
 
 - Rücklauftemperatur fehlt. Auch das BM zeigt 0, vermutlich kein Fühler.

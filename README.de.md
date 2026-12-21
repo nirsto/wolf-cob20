@@ -23,7 +23,7 @@ Nur lesend: Die Dateien enthalten keine Schreibbefehle. Stand 21.12.2026, **in A
 | `08..hc.csv` | Kessel: Temperaturen, Pumpe, HG-Parameter, Betriebsstunden und Starts |
 | `50..mc.csv` | Solar: Ertrag, Status, Pumpenstunden |
 | `51..mm.csv` | Mischer 1: Soll und Ist (nur mithören) |
-| `broadcast.csv` | Rundtelegramme inkl. Brennerstatus |
+| `broadcast.csv` | Rundtelegramme inkl. Brennerstatus und Parallelverschiebung des BM |
 
 ## Einrichtung (eBUSd-App)
 
@@ -36,9 +36,13 @@ Die vier CSV-Dateien in den Konfigurationsordner der App legen und unter „Zus�
 --configpath=/config
 ```
 
+## Parallelverschiebung (nur mithören)
+
+Das BM sendet die Stellung seines rechten Drehknopfs alle 10 Minuten (PBSB `5023`, Register 65017, Zehntelgrad). `broadcast.csv` hat je Stufe von −4 bis +4 eine Zeile (`bm/Versch_m40` bis `bm/Versch_p40`) mit dem Feld `wert`. Eine Zeile je Wert, weil das Prüfbyte Teil der Kennung ist und eBUSd von zwei kurz aufeinander folgenden Registerwerten nur den zweiten veröffentlicht hat. An dieser Anlage wurde nur +1,5 beobachtet, der Bereich ist eine Annahme. `bm/Registerwert` zeigt die übrigen Register, die das BM sendet.
+
 ## Bekannte Lücken
 
-- Rücklauftemperatur fehlt. Auch das BM zeigt 0, vermutlich kein Fühler.
+- Rücklauftemperatur fehlt. Auch das BM zeigt 0, und das passende Byte im Brennerstatus blieb bei Flamme leer; vermutlich kein Fühler.
 - `BrennerStatus.power` heißt in der CSV „Stellgrad“, ist aber vermutlich das Gebläse.
 - HG11, HG12, HG75 und HG9x lieferten nur Platzhalter oder unplausible Werte.
 - HG02–HG04 und HG73 sind nicht enthalten.
@@ -52,13 +56,14 @@ Grundlage für `08..hc.csv`, `50..mc.csv` und `broadcast.csv`: die Wolf-Dateien 
 |---|---|
 | `08..hc.csv` | Schreibzeilen entfernt; Kreis `hc` und Zieladresse `08` gesetzt; bei den Kennungen das erste Byte (Prüfbyte) ergänzt; Abfrageprioritäten gesetzt; Zeilen ohne passende Kennung entfernt; `Hg90Stufe2` ergänzt |
 | `50..mc.csv` | auf reines Mithören bzw. Lesen umgestellt, Kreis `sm`; `Operation` entfernt; `Hg90Solar` ergänzt |
-| `broadcast.csv` | `BrennerStatus` (0503) ergänzt |
+| `broadcast.csv` | `BrennerStatus` (0503) und die BM-Registerzeilen ergänzt |
 | `51..mm.csv` | neu |
 
 Die Kennungen für `Hg90Stufe2` und `Hg90Solar` wurden anhand der Metadaten der Wolf-Software ermittelt. Diese Metadaten sind hier nicht enthalten.
 
 ## Credits
 
+- [zivillian/ism7mqtt](https://github.com/zivillian/ism7mqtt): Registernummer und Name der Parallelverschiebung
 - [john30](https://github.com/john30): [ebusd](https://github.com/john30/ebusd), [ebusd-configuration](https://github.com/john30/ebusd-configuration) und der [eBUS Adapter](https://adapter.ebusd.eu/)
 - [eBUS/ebus.github.io](https://github.com/eBUS/ebus.github.io) und alle, die dort zu den Wolf-Dateien beigetragen haben: Grundlage dieser Konfiguration
 - [realResi/ebusd-wolf-cgg2](https://github.com/realResi/ebusd-wolf-cgg2): erster Anlauf; im jetzigen Stand ist keine Datei daraus enthalten

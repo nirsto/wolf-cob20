@@ -1,2 +1,2 @@
 type,circuit,level,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment
-u,mm,,MischerTemp,Mischer 1,70,51,5014,02,soll,m,D2B,,°C,Mischer Solltemperatur,,s,IGN:2,,,,ist,s,D2B,,°C,Mischer Isttemperatur
+u,mm,,MischerTemp,Mischer 1,70,51,5014,,,m,IGN:1,,,,soll,m,D2B,,°C,Mischer Solltemperatur,,s,IGN:2,,,,ist,s,D2B,,°C,Mischer Isttemperatur

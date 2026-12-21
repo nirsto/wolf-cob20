@@ -1,0 +1,5 @@
+type,circuit,level,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment
+*u,
+u,sm,,Yields,Ertrag,,fe,5018,,power,,D2B,,,Solarleistung,yieldday,,UIN,,,Ertrag Tag,yieldsum,,UIN,,,Summe Ertrag,yieldm,,UCH,,,Summe Ertrag M
+u,sm,,Status,Status,,fe,5017,,pump,,UCH,188=off;189=on,,Solar Pumpe,ign,,IGN:1,,,,collectortemp,,D2C,,°C,Kollektortemperatur,hwcsolartemp,,D2C,,°C,Solartemperatur Warmwasser
+r3,sm,,Hg90Solar,Betriebsstunden Solarkreispumpe,,76,5022,02f902,value,,UIN,,h,Stunden

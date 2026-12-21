@@ -1,0 +1,26 @@
+type,circuit,level,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment
+*r,
+r,hc,,Hg01,HG 01 - Hysterese Vorlauftemperatur (5-30),,08,5022,842200,value,,UIN,10,°C,Temperatur
+r,hc,,Hg06,HG 06 - Heizkreispumpenbetriebsart (0-2),,08,5022,254101,value,,UIN,,,
+r,hc,,Hg07,HG 07 - Heizkreispumpennachlauf (0-30),,08,5022,c14201,value,,UIN,,min,Minuten
+r,hc,,Hg08,HG 08 - Maximale Vorlaufsolltemperatur (40-90),,08,5022,de8402,value,,UIN,10,°C,Temperatur
+r,hc,,Hg09,HG 09 - Taktsperre (1-30),,08,5022,9d4301,value,,UIN,,min,Minuten
+r,hc,,Hg10,HG 10 - eBus-Adresse,,08,5022,ad7801,value,,UIN,,,
+r,hc,,Hg11,HG 11 - Warmwasserschnellstart,,08,5022,a56a01,value,,UIN,10,°C,Temperatur
+r,hc,,Hg12,HG 12 - Gasart,,08,5022,f96b01,value,,UIN,,,
+r,hc,,Hg15,HG 15 - Speicherhysterese (1-30),,08,5022,794001,value,,UIN,10,°C,Temperatur
+r,hc,,Hg16,HG 16 - Pumpenleistung HK minimal (20-100),,08,5022,b95501,value,,UIN,,min,Minuten
+r,hc,,Hg17,HG 17 - Pumpenleistung HK maximal (20-100),,08,5022,5d5601,value,,UIN,,min,Minuten
+r,hc,,Hg21,HG 21 - Kesselminimaltemperatur,,08,5022,201f00,value,,UIN,10,°C,Temperatur
+r,hc,,Hg22,HG 22 - Kesselmaximaltemperatur,,08,5022,f42700,value,,UIN,10,°C,Temperatur
+r,hc,,Hg74,HG 74 - Geblaesedrehzahl,,08,5022,d5f601,value,,UIN,,U/sec,
+r,hc,,Hg75,HG 75 - Warmwasserdurchsatz,,08,5022,316c01,value,,UIN,,min,Minuten
+r,hc,,Hg9x,HG 9x - Netzbetriebsstunden,,08,5022,662802,value,,UIN,,h,Stunden
+r5,hc,,Hg90,HG 90 - Brennerbetriebsstunden,,08,5022,de2a02,value,,UIN,,h,Stunden
+r5,hc,,Hg91,HG 91 - Brennerstarts,,08,5022,aa2602,value,,UIN,,,
+r2,hc,,Flowtempdesired,Vorlauf Sollwert,,08,5022,b80200,value,,UIN,10,°C,Temperatur
+r1,hc,,Flowtemp,Vorlauf Istwert,,08,5022,280d00,value,,UIN,10,°C,Temperatur
+r3,hc,,Hwctempdesired,Warmwasser Solltemperatur,,08,5022,e40300,value,,UIN,10,°C,Temperatur
+r1,hc,,Hwctemp,Warmwasser Ist-Temperatur,,08,5022,cc0e00,value,,UIN,10,°C,Temperatur
+r2,hc,,Pump,PWM Pumpe,,08,5022,6d6d01,value,,UIN,,%,percent
+r3,hc,,Hg90Stufe2,Brennerbetriebsstunden Stufe 2,,08,5022,c85904,value,,UIN,,h,Stunden

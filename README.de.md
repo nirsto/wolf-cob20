@@ -21,7 +21,7 @@ Nur lesend: Die Dateien enthalten keine Schreibbefehle. Stand 21.12.2026, **in A
 | Datei | Inhalt |
 |---|---|
 | `08..hc.csv` | Kessel: Temperaturen, Pumpe, HG-Parameter, Betriebsstunden und Starts |
-| `50..mc.csv` | Solar: Ertrag, Status, Pumpenstunden |
+| `50..mc.csv` | Solar: Ertrag, Status, Speicherstatus, Solarpumpe, Pumpenstunden |
 | `51..mm.csv` | Mischer 1: Soll und Ist (nur mithören) |
 | `broadcast.csv` | Rundtelegramme inkl. Brennerstatus und Parallelverschiebung des BM |
 
@@ -59,7 +59,7 @@ Grundlage für `08..hc.csv`, `50..mc.csv` und `broadcast.csv`: die Wolf-Dateien 
 | `broadcast.csv` | `BrennerStatus` (0503) und die BM-Registerzeilen ergänzt |
 | `51..mm.csv` | neu |
 
-Die Kennungen für `Hg90Stufe2` und `Hg90Solar` wurden anhand der Metadaten der Wolf-Software ermittelt. Diese Metadaten sind hier nicht enthalten.
+Die Kennungen für `Hg90Stufe2`, `Hg90Solar`, `SpeicherStatus` und `StatusSolarpumpe` wurden anhand der Metadaten der Wolf-Software ermittelt. Diese Metadaten sind hier nicht enthalten.
 
 ## Credits
 

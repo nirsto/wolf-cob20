@@ -23,7 +23,7 @@ The message names and comments inside the CSV files are partly in German.
 | File | Content |
 |---|---|
 | `08..hc.csv` | Boiler: temperatures, pump, HG parameters, operating hours and burner starts |
-| `50..mc.csv` | Solar: yield, status, pump hours |
+| `50..mc.csv` | Solar: yield, status, storage status, solar pump, pump hours |
 | `51..mm.csv` | Mixer 1: setpoint and actual value (listen only) |
 | `broadcast.csv` | Broadcast telegrams including burner status and the room setpoint shift of the BM |
 
@@ -61,7 +61,7 @@ The BM sends the setting of its right-hand knob every 10 minutes (PBSB `5023`, r
 | `broadcast.csv` | `BrennerStatus` (0503) and the BM register lines added |
 | `51..mm.csv` | new |
 
-The IDs for `Hg90Stufe2` and `Hg90Solar` were determined using the metadata of the Wolf software. That metadata is not included here.
+The IDs for `Hg90Stufe2`, `Hg90Solar`, `SpeicherStatus` and `StatusSolarpumpe` were determined using the metadata of the Wolf software. That metadata is not included here.
 
 ## Credits
 

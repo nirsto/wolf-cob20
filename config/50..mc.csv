@@ -1,5 +1,7 @@
 type,circuit,level,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment
 *u,
 u,sm,,Yields,Ertrag,,fe,5018,,power,,D2B,,,Solarleistung,yieldday,,UIN,,,Ertrag Tag,yieldsum,,UIN,,,Summe Ertrag,yieldm,,UCH,,,Summe Ertrag M
-u,sm,,Status,Status,,fe,5017,,pump,,UCH,188=off;189=on,,Solar Pumpe,ign,,IGN:1,,,,collectortemp,,D2C,,°C,Kollektortemperatur,hwcsolartemp,,D2C,,°C,Solartemperatur Warmwasser
+u,sm,,Status,Status,,fe,5017,,pump,,BI0,0=off;1=on,,Solar Pumpe,ign,,IGN:1,,,,collectortemp,,D2C,,°C,Kollektortemperatur,hwcsolartemp,,D2C,,°C,Solartemperatur Warmwasser
 r3,sm,,Hg90Solar,Betriebsstunden Solarkreispumpe,,76,5022,02f902,value,,UIN,,h,Stunden
+r2,sm,,SpeicherStatus,Status Solarspeicher,,76,5022,d64a4e,value,,UIN,0=Keine Aktivitaet;1=Solarladung aktiv;6=Pumpentaktsperre;8=Roehrenkollektorfunktion;9=Frostschutz;10=Kollektorkuehlung;11=Rueckkuehlung;12=Unterdrueckung FC65,,Status
+r2,sm,,StatusSolarpumpe,Solarkreispumpe,,76,5022,46ce02,value,,UIN,0=off;1=on,,Solarkreispumpe
